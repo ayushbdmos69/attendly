@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<title>Attendly</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#68738a;--primary:#3456d1;--green:#16834a;--red:#c63c47;--amber:#9a650d;--line:#e5e9f2;--shadow:0 8px 24px rgba(31,45,85,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{width:min(760px,100%);margin:auto;padding:20px 16px 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 20px}.brand{display:flex;align-items:center;gap:12px}.logo{height:46px;width:46px;border-radius:15px;background:var(--primary);color:white;display:grid;place-items:center;font-size:23px;font-weight:800}.brand h1{font-size:24px;line-height:1.1;margin:0;letter-spacing:-.5px}.brand p{font-size:13px;color:var(--muted);margin:5px 0 0}.tag{font-size:11px;font-weight:700;color:#24583b;background:#e4f6eb;border-radius:99px;padding:7px 10px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.card,.subject{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:17px}.label{font-size:12px;color:var(--muted);font-weight:600}.big{font-size:30px;font-weight:800;letter-spacing:-1px;margin-top:7px}.small{font-size:12px;color:var(--muted);margin-top:3px}.progress{height:9px;border-radius:99px;background:#edf0f6;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
+.panel{padding:18px;margin:14px 0 20px}.section-title{font-size:17px;font-weight:750;margin:0 0 14px}.field{margin-bottom:12px}.field:last-child{margin-bottom:0}.field label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:6px}.field input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;font-size:15px;background:#fff;color:var(--ink);outline:none}.field input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(52,86,209,.12)}.btn{border:0;border-radius:11px;padding:11px 14px;font-size:13px;font-weight:750;cursor:pointer;min-height:42px}.btn:active{transform:scale(.98)}.primary{background:var(--primary);color:white;width:100%}.present{background:#e5f6ec;color:var(--green)}.absent{background:#ffeaec;color:var(--red)}.delete{background:#f0f2f7;color:#566078}.secondary{background:#e9edff;color:#314dbb}.subjects-head{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 12px}.count{background:#e9edff;color:#314dbb;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:750}.subject{padding:16px;margin-bottom:12px}.shead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.sname{font-size:15px;font-weight:750;overflow-wrap:anywhere}.duration{font-size:12px;color:var(--muted);margin-top:4px}.pct{font-size:14px;font-weight:800;color:var(--green);white-space:nowrap}.pct.low{color:var(--red)}.details{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-top:13px}.subject .progress{margin:9px 0 13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}.warning{font-size:11px;color:var(--amber);margin-top:10px;min-height:14px}.skipline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:11px 12px;border-radius:11px;background:#f1f5ff;font-size:12px}.skipline strong{color:#2845ae;font-size:14px;text-align:right}.skipline .skip-low{color:var(--red)}.empty{text-align:center;color:var(--muted);padding:28px 15px;border:1px dashed #cfd6e5;border-radius:16px;font-size:13px}.summary{padding:17px;margin-top:20px}.sumrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line)}.sumrow:last-child{border:0}.sumrow span{color:var(--muted)}.reset{width:100%;margin-top:13px}.foot{text-align:center;color:#9099aa;font-size:11px;margin:20px 0 0;line-height:1.5}.hint{font-size:12px;line-height:1.5;color:var(--muted);margin:-4px 0 12px}.export-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.export-actions .btn{width:100%}.data-details{border-top:1px solid var(--line);padding-top:12px;margin-top:8px}.data-details summary{font-size:13px;font-weight:750;color:var(--primary);cursor:pointer;padding:4px 0}.table-scroll{overflow-x:auto;margin-top:12px}table{width:100%;border-collapse:collapse;min-width:540px;font-size:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:700;background:#f8f9fc}td.numeric{text-align:right}.privacy{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+@media(min-width:600px){.wrap{padding:28px 22px}.panel{padding:22px}.stat{padding:21px}}
+@media(max-width:380px){.tag{font-size:9px;padding:6px 7px}.brand h1{font-size:22px}.big{font-size:26px}.export-actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">A</div><div><h1>Attendly</h1><p>Your class attendance, organised.</p></div></div>
+    <span class="tag">PERSONAL TRACKER</span>
+  </header>
+
+  <section class="stats" aria-label="Attendance overview">
+    <div class="card stat"><div class="label">Overall attendance</div><div class="big" id="overall">0%</div><div class="small" id="classCount">0 classes recorded</div><div class="progress"><div class="bar" id="overallBar"></div></div></div>
+    <div class="card stat"><div class="label">Your subjects</div><div class="big" id="subjectCount">0</div><div class="small">Subjects being tracked</div></div>
+  </section>
+
+  <section class="card panel">
+    <h2 class="section-title">Attendance requirement</h2>
+    <div class="field"><label for="targetPercent">Minimum attendance required (%)</label><input id="targetPercent" type="number" min="1" max="100" step="1" value="75"></div>
+    <p class="hint">Attendly uses this target to calculate how many upcoming classes you could miss in each subject while keeping that subject at or above the required percentage.</p>
+  </section>
+
+  <section class="card panel">
+    <h2 class="section-title">Add a subject</h2>
+    <form id="subjectForm">
+      <div class="field"><label for="subjectName">Subject name</label><input id="subjectName" maxlength="60" placeholder="e.g. Digital Electronics" required></div>
+      <div class="field"><label for="duration">Class duration (minutes)</label><input id="duration" type="number" min="1" max="1440" step="1" value="60" required></div>
+      <button class="btn primary" type="submit">＋ Add subject</button>
+    </form>
+  </section>
+
+  <div class="subjects-head"><h2 class="section-title" style="margin:0">My subjects</h2><span class="count" id="subjectBadge">0 subjects</span></div>
+  <section id="subjectList" aria-live="polite"></section>
+
+  <section class="card summary">
+    <h2 class="section-title">Attendance summary</h2>
+    <div class="sumrow"><span>Classes attended</span><strong id="attended">0</strong></div>
+    <div class="sumrow"><span>Classes missed</span><strong id="missed">0</strong></div>
+    <div class="sumrow"><span>Total attended class time</span><strong id="timeAttended">0h 0m</strong></div>
+    <div class="sumrow"><span>Extra classes you could miss overall*</span><strong id="overallSkips">—</strong></div>
+    <p class="privacy">*This overall estimate combines all subjects. Check each subject's own skip allowance too, especially when your college applies the attendance rule separately to each subject.</p>
+    <button class="btn delete reset" id="resetBtn" type="button">Reset all attendance</button>
+  </section>
+
+  <section class="card summary" aria-labelledby="myDataTitle">
+    <h2 class="section-title" id="myDataTitle">My data &amp; downloads</h2>
+    <p class="hint">View the information saved on this device, or download a copy to keep for your records.</p>
+    <div class="export-actions">
+      <button class="btn secondary" id="downloadCsv" type="button">Download CSV</button>
+      <button class="btn primary" id="downloadJson" type="button">Download JSON</button>
+    </div>
+    <details class="data-details">
+      <summary>View my saved data</summary>
+      <div class="table-scroll"><table aria-label="Saved subject attendance data"><thead><tr><th>Subject</th><th>Duration</th><th>Attended</th><th>Missed</th><th>Total</th><th>Attendance</th><th>Can still miss</th></tr></thead><tbody id="dataTableBody"></tbody></table></div>
+      <p class="privacy" id="dataPreviewNote">This preview includes the subjects currently saved in this browser.</p>
+    </details>
+    <p class="privacy">Your records stay in this browser/app on this device. Attendly does not send them to a server. Downloads are created on your device; keep your exported files somewhere safe.</p>
+  </section>
+  <p class="foot">Attendly · Personal attendance tracker · Data is stored locally on this device.</p>
+</main>
+<script>
+'use strict';
+const STORAGE_KEY='attendly.subjects.v1';
+const TARGET_KEY='attendly.targetPercent.v1';
+const DEFAULT_TARGET=75;
+let subjects=[];
+let targetPercent=DEFAULT_TARGET;
+
+function validSubject(s){
+ return s&&typeof s.name==='string'&&Number.isFinite(Number(s.duration))&&Number.isFinite(Number(s.attended))&&Number.isFinite(Number(s.total))&&Number(s.duration)>0&&Number(s.attended)>=0&&Number(s.total)>=Number(s.attended);
+}
+function load(){
+ try{
+  const current=localStorage.getItem(STORAGE_KEY);
+  if(current!==null){
+   const data=JSON.parse(current);
+   subjects=Array.isArray(data)?data.filter(validSubject).map(s=>({...s,duration:Number(s.duration),attended:Number(s.attended),total:Number(s.total),id:String(s.id??(Date.now()+Math.random()))})):[];
+  }else{
+   // Migrate records from the earlier Attendly version, which used this key.
+   const legacy=JSON.parse(localStorage.getItem('attendlySubjects')||'[]');
+   subjects=Array.isArray(legacy)?legacy.filter(validSubject).map(s=>({...s,duration:Number(s.duration),attended:Number(s.attended),total:Number(s.total),id:String(s.id??(Date.now()+Math.random()))})):[];
+   if(subjects.length){localStorage.setItem(STORAGE_KEY,JSON.stringify(subjects));}
+  }
+ }catch(e){subjects=[];}
+ try{const saved=Number(localStorage.getItem(TARGET_KEY));targetPercent=Number.isInteger(saved)&&saved>=1&&saved<=100?saved:DEFAULT_TARGET;}catch(e){targetPercent=DEFAULT_TARGET;}
+ document.getElementById('targetPercent').value=targetPercent;
+}
+function save(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(subjects));localStorage.setItem(TARGET_KEY,String(targetPercent));}
+ catch(e){alert('Could not save data on this device. Check available storage.');}
+}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+function addButton(label,cls,fn){const b=el('button','btn '+cls,label);b.type='button';b.addEventListener('click',fn);return b;}
+function attendancePercent(attended,total){return total?attended/total*100:0;}
+// Maximum consecutive future absences that still leave the subject at/above targetPercent.
+function skipsAvailable(attended,total){
+ if(total===0)return null;
+ const target=targetPercent/100;
+ const possible=Math.floor((attended/target)-total+1e-9);
+ return Math.max(0,possible);
+}
+function mark(id,present){const s=subjects.find(x=>x.id===id);if(!s)return;s.total++;if(present)s.attended++;save();render();}
+function removeSubject(id){const s=subjects.find(x=>x.id===id);if(!s)return;if(!confirm('Delete '+s.name+' and its attendance records?'))return;subjects=subjects.filter(x=>x.id!==id);save();render();}
+function render(){
+ const list=document.getElementById('subjectList');list.replaceChildren();
+ let total=0,attended=0,minutes=0;
+ subjects.forEach(s=>{
+  total+=s.total;attended+=s.attended;minutes+=s.attended*s.duration;
+  const pct=s.total?Math.round(attendancePercent(s.attended,s.total)):0;
+  const skips=skipsAvailable(s.attended,s.total);
+  const card=el('article','subject');const head=el('div','shead');const left=el('div');
+  left.append(el('div','sname',s.name),el('div','duration',s.duration+' minutes per class'));
+  head.append(left,el('div','pct'+(s.total&&pct<targetPercent?' low':''),pct+'%'));card.append(head);
+  const progress=el('div','progress');const bar=el('div','bar');bar.style.width=Math.min(100,pct)+'%';if(s.total&&pct<targetPercent)bar.style.background='var(--red)';progress.append(bar);card.append(progress);
+  const details=el('div','details');details.append(el('span','',s.attended+' attended'),el('span','',s.total+' total classes'));card.append(details);
+  const skipLine=el('div','skipline');
+  if(skips===null){skipLine.append(el('span','','Classes you can still miss'),el('strong','', 'Add attendance first'));}
+  else if(attendancePercent(s.attended,s.total)<targetPercent){skipLine.append(el('span','','Classes you can still miss'),el('strong','skip-low','0 · Below target'));}
+  else{skipLine.append(el('span','','Classes you can still miss'),el('strong','',skips+' '+(skips===1?'class':'classes')));}
+  card.append(skipLine);
+  const warning=el('div','warning',s.total?(attendancePercent(s.attended,s.total)<targetPercent?'Below your '+targetPercent+'% attendance target':'At or above your '+targetPercent+'% attendance target'):'No attendance records yet');card.append(warning);
+  const actions=el('div','actions');actions.append(addButton('✓ Present','present',()=>mark(s.id,true)),addButton('✕ Absent','absent',()=>mark(s.id,false)),addButton('Delete','delete',()=>removeSubject(s.id)));card.append(actions);list.append(card);
+ });
+ if(!subjects.length)list.append(el('div','empty','No subjects yet. Add your first subject above.'));
+ const overall=total?Math.round(attendancePercent(attended,total)):0;
+ document.getElementById('overall').textContent=overall+'%';document.getElementById('overallBar').style.width=Math.min(100,overall)+'%';
+ document.getElementById('overallBar').style.background=total&&overall<targetPercent?'var(--red)':'var(--green)';
+ document.getElementById('classCount').textContent=total+' classes recorded';document.getElementById('subjectCount').textContent=subjects.length;
+ document.getElementById('subjectBadge').textContent=subjects.length+' subject'+(subjects.length===1?'':'s');
+ document.getElementById('attended').textContent=attended;document.getElementById('missed').textContent=total-attended;
+ document.getElementById('timeAttended').textContent=Math.floor(minutes/60)+'h '+(minutes%60)+'m';
+ const overallSkips=skipsAvailable(attended,total);
+ document.getElementById('overallSkips').textContent=overallSkips===null?'—':(total&&attendancePercent(attended,total)<targetPercent?'0 · Below target':overallSkips+' classes');
+ renderDataPreview();
+}
+function renderDataPreview(){
+ const body=document.getElementById('dataTableBody');body.replaceChildren();
+ if(!subjects.length){const row=el('tr');const cell=el('td','','No saved subjects yet.');cell.colSpan=7;row.append(cell);body.append(row);return;}
+ subjects.forEach(s=>{
+  const pct=s.total?attendancePercent(s.attended,s.total):0;const skips=skipsAvailable(s.attended,s.total);
+  const row=el('tr');
+  [s.name,s.duration+' min',String(s.attended),String(s.total-s.attended),String(s.total),s.total?pct.toFixed(1)+'%':'—',skips===null?'—':(attendancePercent(s.attended,s.total)<targetPercent?'0 (below target)':String(skips))].forEach((value,i)=>{const cell=el('td',i>0?'numeric':'',value);row.append(cell);});
+  body.append(row);
+ });
+}
+function getSummary(){
+ const total=subjects.reduce((n,s)=>n+s.total,0);const attended=subjects.reduce((n,s)=>n+s.attended,0);const minutes=subjects.reduce((n,s)=>n+s.attended*s.duration,0);
+ const pct=total?attendancePercent(attended,total):0;
+ return {subjectsCount:subjects.length,totalClasses:total,attendedClasses:attended,missedClasses:total-attended,overallAttendancePercent:Number(pct.toFixed(2)),totalAttendedMinutes:minutes,overallAdditionalAbsencesPossible:skipsAvailable(attended,total)};
+}
+function exportData(){
+ return {app:'Attendly',exportVersion:1,exportedAt:new Date().toISOString(),attendanceTargetPercent:targetPercent,summary:getSummary(),subjects:subjects.map(s=>{const percent=s.total?attendancePercent(s.attended,s.total):null;return {id:s.id,name:s.name,classDurationMinutes:s.duration,classesAttended:s.attended,classesMissed:s.total-s.attended,totalClasses:s.total,attendancePercent:percent===null?null:Number(percent.toFixed(2)),additionalAbsencesPossibleAtTarget:skipsAvailable(s.attended,s.total)};})};
+}
+function downloadFile(filename,content,mimeType){
+ const blob=new Blob([content],{type:mimeType});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=filename;link.style.display='none';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function dateStamp(){return new Date().toISOString().slice(0,10);}
+function downloadJson(){
+ const data=JSON.stringify(exportData(),null,2);
+ downloadFile('attendly-data-'+dateStamp()+'.json',data,'application/json;charset=utf-8');
+}
+function csvCell(value){return '"'+String(value??'').replace(/"/g,'""')+'"';}
+function downloadCsv(){
+ const data=exportData();
+ const rows=[
+  ['Attendly attendance export'],
+  ['Exported at',data.exportedAt],
+  ['Required attendance (%)',targetPercent],
+  ['Overall attendance (%)',data.summary.overallAttendancePercent],
+  ['Total classes',data.summary.totalClasses],
+  ['Classes attended',data.summary.attendedClasses],
+  ['Classes missed',data.summary.missedClasses],
+  [],
+  ['Subject','Class duration (minutes)','Classes attended','Classes missed','Total classes','Attendance (%)','Additional absences possible at target']
+ ];
+ data.subjects.forEach(s=>rows.push([s.name,s.classDurationMinutes,s.classesAttended,s.classesMissed,s.totalClasses,s.attendancePercent??'',s.additionalAbsencesPossibleAtTarget??'']));
+ const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
+ downloadFile('attendly-data-'+dateStamp()+'.csv',csv,'text/csv;charset=utf-8');
+}
+
+document.getElementById('subjectForm').addEventListener('submit',e=>{
+ e.preventDefault();const name=document.getElementById('subjectName').value.trim();const duration=Number(document.getElementById('duration').value);
+ if(!name||!Number.isInteger(duration)||duration<1||duration>1440){alert('Enter a subject name and a duration from 1 to 1440 minutes.');return;}
+ subjects.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),name,duration,attended:0,total:0});save();e.target.reset();document.getElementById('duration').value=60;render();
+});
+document.getElementById('targetPercent').addEventListener('change',e=>{
+ const value=Number(e.target.value);
+ if(!Number.isInteger(value)||value<1||value>100){alert('Enter an attendance requirement from 1 to 100.');e.target.value=targetPercent;return;}
+ targetPercent=value;save();render();
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('Reset attendance counts for every subject? Subject names, durations and attendance target will be kept.'))return;subjects.forEach(s=>{s.attended=0;s.total=0});save();render();});
+document.getElementById('downloadCsv').addEventListener('click',downloadCsv);
+document.getElementById('downloadJson').addEventListener('click',downloadJson);
+load();render();
+</script>
+</body>
+</html>
